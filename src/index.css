@@ -1,0 +1,312 @@
+@import "tailwindcss";
+
+/* Custom styles */
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 640px) {
+  html {
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1280px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1536px) {
+  html {
+    font-size: 17px;
+  }
+}
+
+body {
+  font-family: 'Manrope', sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+  background-color: #000000;
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* КРИТИЧЕСКОЕ ИСПРАВЛЕНИЕ: Добавление классов градиентов для Tailwind v4 */
+.from-slate-950 {
+  --tw-gradient-from: var(--color-slate-950);
+  --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+}
+
+.via-black {
+  --tw-gradient-via: var(--color-black);
+  --tw-gradient-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
+}
+
+.to-slate-900 {
+  --tw-gradient-to: var(--color-slate-900);
+  --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+}
+
+.from-black {
+  --tw-gradient-from: var(--color-black);
+  --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+}
+
+.from-white {
+  --tw-gradient-from: var(--color-white);
+  --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+}
+
+.from-cyan-400 {
+  --tw-gradient-from: var(--color-cyan-400);
+  --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+}
+
+.from-cyan-500 {
+  --tw-gradient-from: var(--color-cyan-500);
+  --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+}
+
+.via-cyan-500 {
+  --tw-gradient-via: var(--color-cyan-500);
+  --tw-gradient-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
+}
+
+.to-cyan-100 {
+  --tw-gradient-to: var(--color-cyan-100);
+  --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+}
+
+.to-cyan-300 {
+  --tw-gradient-to: var(--color-cyan-300);
+  --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+}
+
+.to-cyan-400 {
+  --tw-gradient-to: var(--color-cyan-400);
+  --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+}
+
+.to-cyan-600 {
+  --tw-gradient-to: var(--color-cyan-600);
+  --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+}
+
+.to-transparent {
+  --tw-gradient-to: transparent;
+  --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+}
+
+.text-white {
+  color: var(--color-white);
+}
+
+.text-slate-300 {
+  color: var(--color-slate-300);
+}
+
+/* Print styles */
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+  
+  body * {
+    visibility: hidden;
+  }
+  
+  .printable-area, .printable-area * {
+    visibility: visible;
+  }
+  
+  .printable-area {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: 100%;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: white !important;
+    font-size: 10px !important;
+    page-break-inside: auto;
+  }
+  
+  .print-only\:hidden {
+    display: none !important;
+  }
+  
+  .printable-area > div:first-child {
+    display: none !important;
+  }
+  
+  .printable-area > div > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 10px !important;
+  }
+  
+  .printable-area table {
+    font-size: 9px !important;
+    width: 100% !important;
+  }
+  
+  .printable-area th,
+  .printable-area td {
+    padding: 2px 4px !important;
+    font-size: 9px !important;
+  }
+  
+  .printable-area h1 {
+    font-size: 16px !important;
+    margin: 5px 0 !important;
+  }
+  
+  .printable-area h2 {
+    font-size: 12px !important;
+    margin: 5px 0 !important;
+  }
+  
+  .printable-area p {
+    margin: 2px 0 !important;
+    font-size: 10px !important;
+  }
+  
+  .printable-area .w-\[800px\] {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  
+  .printable-area img,
+  .printable-area svg {
+    max-width: 60px !important;
+    max-height: 60px !important;
+  }
+  
+  .printable-area .w-24,
+  .printable-area .h-24 {
+    width: 60px !important;
+    height: 60px !important;
+  }
+  
+  .printable-area .text-2xl {
+    font-size: 14px !important;
+  }
+  
+  .printable-area .text-lg {
+    font-size: 12px !important;
+  }
+  
+  .printable-area .text-sm {
+    font-size: 9px !important;
+  }
+  
+  .printable-area .text-xs {
+    font-size: 8px !important;
+  }
+  
+  .printable-area .py-2,
+  .printable-area .py-4 {
+    padding-top: 3px !important;
+    padding-bottom: 3px !important;
+  }
+  
+  .printable-area .pb-2 {
+    padding-bottom: 3px !important;
+  }
+  
+  .printable-area .mb-2,
+  .printable-area .mb-4 {
+    margin-bottom: 3px !important;
+  }
+  
+  .printable-area .mt-2,
+  .printable-area .mt-4 {
+    margin-top: 3px !important;
+  }
+  
+  .printable-area .gap-x-4 {
+    gap: 5px !important;
+  }
+  
+  .printable-area section {
+    margin: 5px 0 !important;
+    padding: 3px 0 !important;
+    page-break-inside: avoid;
+  }
+  
+  .printable-area header {
+    page-break-inside: avoid;
+    page-break-after: avoid;
+  }
+  
+  .printable-area h1,
+  .printable-area h2 {
+    page-break-after: avoid;
+    page-break-inside: avoid;
+  }
+  
+  .printable-area table {
+    page-break-inside: auto;
+    border-collapse: collapse;
+  }
+  
+  .printable-area thead {
+    display: table-header-group;
+  }
+  
+  .printable-area tbody {
+    display: table-row-group;
+  }
+  
+  .printable-area tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+  
+  .printable-area tfoot {
+    display: table-footer-group;
+  }
+  
+  .printable-area tfoot tr {
+    page-break-inside: avoid;
+    page-break-before: avoid;
+  }
+  
+  .printable-area tbody tr:last-child {
+    page-break-after: auto;
+  }
+  
+  .printable-area .print-no-break {
+    page-break-inside: avoid;
+  }
+}

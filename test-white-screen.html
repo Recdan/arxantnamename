@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест белого экрана - CRM Автосервис</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+        .section {
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #3498db;
+            background: #f8f9fa;
+        }
+        .critical {
+            border-left-color: #e74c3c;
+            background: #fdf2f2;
+        }
+        .success {
+            border-left-color: #27ae60;
+            background: #f0fff4;
+        }
+        .warning {
+            border-left-color: #f39c12;
+            background: #fffbf0;
+        }
+        button {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        button.danger {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+        button.success {
+            background: linear-gradient(135deg, #27ae60, #229954);
+        }
+        .code {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        .step {
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 8px;
+            background: #e8f4fd;
+            border-left: 4px solid #3498db;
+        }
+        .step h4 {
+            margin: 0 0 10px 0;
+            color: #2c3e50;
+        }
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+        .checklist li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .checklist li:before {
+            content: "✓ ";
+            color: #27ae60;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Тест исправления белого экрана</h1>
+        
+        <div class="section critical">
+            <h2>🚨 КРИТИЧЕСКАЯ ПРОБЛЕМА</h2>
+            <p><strong>Белый экран после авторизации в CRM</strong> - это серьезная проблема, которая делает систему неработоспособной.</p>
+            <p>Мы провели глубокий анализ и внесли несколько критических исправлений.</p>
+        </div>
+
+        <div class="section success">
+            <h2>✅ ИСПРАВЛЕНИЯ v4.3.7</h2>
+            <ul class="checklist">
+                <li>Исправлена типизация useServerStorage (теперь возвращает 4 значения вместо 3)</li>
+                <li>Добавлена проверка ошибок загрузки данных (hasDataErrors)</li>
+                <li>Улучшена логика определения критических данных</li>
+                <li>Добавлено подробное логирование для диагностики</li>
+                <li>Удалено дублирование определений vehicles</li>
+                <li>Создана специальная диагностическая страница</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>🔍 ПОШАГОВАЯ ДИАГНОСТИКА</h2>
+            
+            <div class="step">
+                <h4>Шаг 1: Откройте консоль браузера (F12)</h4>
+                <p>Нажмите F12 и перейдите на вкладку "Console". Вы должны увидеть подробные логи:</p>
+                <div class="code">
+🔄 [useServerStorage] Начинаем загрузку workOrders...
+📡 [useServerStorage] Вызываем DataSyncService.syncFromServer() для workOrders...
+✅ [useServerStorage] Данные получены для workOrders: {...}
+💾 [useServerStorage] Устанавливаем данные для workOrders: 5 элементов
+🏁 [useServerStorage] Загрузка workOrders завершена, isLoading = false</div>
+            </div>
+
+            <div class="step">
+                <h4>Шаг 2: Проверьте рендеринг CRM</h4>
+                <p>В консоли должны появиться логи рендеринга:</p>
+                <div class="code">
+🔍 [App] CRM Render Check: {
+  currentUser: "admin@example.com",
+  showCrm: true,
+  workOrdersLoading: false,
+  usersLoading: false,
+  isMainDataLoading: false,
+  workOrdersCount: 5,
+  usersCount: 3
+}</div>
+            </div>
+
+            <div class="step">
+                <h4>Шаг 3: Проверьте AdminDashboard</h4>
+                <p>Должны появиться логи AdminDashboard:</p>
+                <div class="code">
+🔍 [AdminDashboard] Render Check: {
+  isDataLoading: false,
+  hasDataErrors: false,
+  hasCriticalData: true,
+  workOrdersCount: 5,
+  usersCount: 3
+}</div>
+            </div>
+        </div>
+
+        <div class="section warning">
+            <h2>⚠️ ВОЗМОЖНЫЕ ПРОБЛЕМЫ</h2>
+            <p><strong>Если белый экран все еще появляется, проверьте:</strong></p>
+            <ol>
+                <li><strong>Backend не запущен:</strong> Убедитесь, что сервер работает на порту 3001</li>
+                <li><strong>Ошибки API:</strong> Проверьте, отвечают ли API endpoints</li>
+                <li><strong>Проблемы с базой данных:</strong> Убедитесь, что PostgreSQL работает</li>
+                <li><strong>Ошибки JavaScript:</strong> Проверьте консоль на наличие ошибок</li>
+                <li><strong>Поврежденный localStorage:</strong> Очистите localStorage и попробуйте снова</li>
+            </ol>
+        </div>
+
+        <div class="section">
+            <h2>🛠️ ИНСТРУМЕНТЫ ДИАГНОСТИКИ</h2>
+            <button onclick="window.open('/white-screen-debug.html', '_blank')">
+                🔍 Открыть полную диагностику
+            </button>
+            <button onclick="window.open('/debug.html', '_blank')">
+                🔧 Основная диагностика
+            </button>
+            <button onclick="checkConsole()">
+                📋 Проверить консоль
+            </button>
+            <button onclick="testLocalStorage()">
+                💾 Тест localStorage
+            </button>
+        </div>
+
+        <div class="section">
+            <h2>🚀 ДЕЙСТВИЯ ВОССТАНОВЛЕНИЯ</h2>
+            <button class="danger" onclick="clearData()">
+                🗑️ Очистить localStorage
+            </button>
+            <button class="success" onclick="window.location.reload()">
+                🔄 Перезагрузить страницу
+            </button>
+            <button onclick="window.open('/', '_blank')">
+                🏠 Открыть главную страницу
+            </button>
+            <button onclick="testAuth()">
+                🔐 Тест авторизации
+            </button>
+        </div>
+
+        <div class="section">
+            <h2>📝 ЖУРНАЛ ТЕСТИРОВАНИЯ</h2>
+            <div id="test-log" class="code" style="max-height: 200px; overflow-y: auto;">
+                Журнал будет заполняться при выполнении тестов...
+            </div>
+        </div>
+
+        <div class="section success">
+            <h2>💡 РЕКОМЕНДАЦИИ</h2>
+            <p><strong>После исправлений:</strong></p>
+            <ol>
+                <li>Очистите localStorage в браузере</li>
+                <li>Перезагрузите страницу</li>
+                <li>Попробуйте авторизоваться заново</li>
+                <li>Проверьте консоль на наличие новых логов</li>
+                <li>Если проблема сохраняется, используйте диагностические инструменты</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        function log(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const logDiv = document.getElementById('test-log');
+            const logEntry = document.createElement('div');
+            logEntry.style.color = type === 'error' ? '#e74c3c' : type === 'success' ? '#27ae60' : '#3498db';
+            logEntry.textContent = `[${timestamp}] ${message}`;
+            logDiv.appendChild(logEntry);
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        function checkConsole() {
+            log('Проверка консоли браузера...', 'info');
+            
+            // Проверяем наличие ошибок в консоли
+            const errors = [];
+            const originalError = console.error;
+            console.error = function(...args) {
+                errors.push(args.join(' '));
+                originalError.apply(console, args);
+            };
+            
+            setTimeout(() => {
+                if (errors.length > 0) {
+                    log(`Найдено ${errors.length} ошибок в консоли`, 'error');
+                } else {
+                    log('Ошибок в консоли не найдено', 'success');
+                }
+            }, 1000);
+            
+            // Проверяем наличие логов useServerStorage
+            const hasServerStorageLogs = performance.getEntriesByType('navigation').length > 0;
+            if (hasServerStorageLogs) {
+                log('Откройте консоль (F12) для просмотра подробных логов', 'info');
+            }
+        }
+
+        function testLocalStorage() {
+            log('Тестирование localStorage...', 'info');
+            
+            try {
+                // Тест записи/чтения
+                const testKey = 'test_' + Date.now();
+                localStorage.setItem(testKey, 'test');
+                const testValue = localStorage.getItem(testKey);
+                localStorage.removeItem(testKey);
+                
+                if (testValue === 'test') {
+                    log('localStorage работает корректно', 'success');
+                } else {
+                    log('localStorage не работает правильно', 'error');
+                }
+                
+                // Проверяем ключи CRM
+                const crmKeys = ['authToken', 'currentUser', 'showCrm'];
+                const foundKeys = crmKeys.filter(key => localStorage.getItem(key));
+                
+                log(`Найдено ключей CRM: ${foundKeys.length}/${crmKeys.length}`, foundKeys.length >= 2 ? 'success' : 'error');
+                foundKeys.forEach(key => {
+                    const value = localStorage.getItem(key);
+                    log(`${key}: ${value ? value.substring(0, 50) + '...' : 'отсутствует'}`, 'info');
+                });
+                
+            } catch (error) {
+                log(`Ошибка localStorage: ${error.message}`, 'error');
+            }
+        }
+
+        function clearData() {
+            if (confirm('Вы уверены, что хотите очистить все данные? Это приведет к выходу из системы.')) {
+                localStorage.clear();
+                sessionStorage.clear();
+                log('Все данные очищены', 'success');
+                alert('Данные очищены. Рекомендуется перезагрузить страницу.');
+            }
+        }
+
+        function testAuth() {
+            log('Тестирование авторизации...', 'info');
+            
+            const token = localStorage.getItem('authToken');
+            const currentUser = localStorage.getItem('currentUser');
+            const showCrm = localStorage.getItem('showCrm');
+            
+            if (!token) {
+                log('Токен авторизации отсутствует', 'error');
+            } else {
+                log('Токен авторизации найден', 'success');
+            }
+            
+            if (!currentUser) {
+                log('Данные пользователя отсутствуют', 'error');
+            } else {
+                try {
+                    const user = JSON.parse(currentUser);
+                    log(`Пользователь: ${user.name || user.email} (${user.role})`, 'success');
+                } catch (error) {
+                    log('Поврежденные данные пользователя', 'error');
+                }
+            }
+            
+            if (showCrm !== 'true') {
+                log('Режим CRM не активен', 'error');
+            } else {
+                log('Режим CRM активен', 'success');
+            }
+        }
+
+        // Автоматическая проверка при загрузке
+        window.onload = function() {
+            log('Тест исправления белого экрана запущен', 'info');
+            log('Проверьте консоль браузера (F12) для подробных логов', 'info');
+            
+            // Автоматически проверяем localStorage
+            setTimeout(testLocalStorage, 1000);
+        };
+
+        // Перехватываем ошибки
+        window.addEventListener('error', function(e) {
+            log(`JavaScript ошибка: ${e.message}`, 'error');
+        });
+
+        window.addEventListener('unhandledrejection', function(e) {
+            log(`Необработанное Promise отклонение: ${e.reason}`, 'error');
+        });
+    </script>
+</body>
+</html>

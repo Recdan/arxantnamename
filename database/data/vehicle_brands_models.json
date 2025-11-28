@@ -1,0 +1,1137 @@
+[
+  {
+    "brand": "Снегоболотоход",
+    "is_premium": false,
+    "models": [
+      { "name": "АРХАНТ", "vehicle_type": "suv" },
+      { "name": "ШЕРП", "vehicle_type": "suv" }
+    ]
+  },
+  {
+    "brand": "Acura",
+    "is_premium": true,
+    "models": [
+      { "name": "MDX", "vehicle_type": "suv" },
+      { "name": "RDX", "vehicle_type": "suv" },
+      { "name": "TLX", "vehicle_type": "sedan" },
+      { "name": "ILX", "vehicle_type": "sedan" },
+      { "name": "NSX", "vehicle_type": "coupe" },
+      { "name": "RLX", "vehicle_type": "sedan" },
+      { "name": "ZDX", "vehicle_type": "suv" }
+    ]
+  },
+  {
+    "brand": "Alfa Romeo",
+    "is_premium": true,
+    "models": [
+      { "name": "Giulia", "vehicle_type": "sedan" },
+      { "name": "Stelvio", "vehicle_type": "suv" },
+      { "name": "Tonale", "vehicle_type": "suv" },
+      { "name": "Giulietta", "vehicle_type": "hatchback" },
+      { "name": "4C", "vehicle_type": "coupe" },
+      { "name": "8C", "vehicle_type": "coupe" }
+    ]
+  },
+  {
+    "brand": "Audi",
+    "is_premium": true,
+    "models": [
+      { "name": "A3", "vehicle_type": "sedan" },
+      { "name": "A4", "vehicle_type": "sedan" },
+      { "name": "A5", "vehicle_type": "coupe" },
+      { "name": "A6", "vehicle_type": "sedan" },
+      { "name": "A7", "vehicle_type": "sedan" },
+      { "name": "A8", "vehicle_type": "sedan" },
+      { "name": "Q2", "vehicle_type": "suv" },
+      { "name": "Q3", "vehicle_type": "suv" },
+      { "name": "Q4 e-tron", "vehicle_type": "suv" },
+      { "name": "Q5", "vehicle_type": "suv" },
+      { "name": "Q7", "vehicle_type": "suv" },
+      { "name": "Q8", "vehicle_type": "suv" },
+      { "name": "e-tron", "vehicle_type": "suv" },
+      { "name": "TT", "vehicle_type": "coupe" },
+      { "name": "R8", "vehicle_type": "coupe" },
+      { "name": "RS3", "vehicle_type": "sedan" },
+      { "name": "RS4", "vehicle_type": "sedan" },
+      { "name": "RS5", "vehicle_type": "coupe" },
+      { "name": "RS6", "vehicle_type": "sedan" },
+      { "name": "RS7", "vehicle_type": "sedan" },
+      { "name": "S3", "vehicle_type": "sedan" },
+      { "name": "S4", "vehicle_type": "sedan" },
+      { "name": "S5", "vehicle_type": "coupe" },
+      { "name": "S6", "vehicle_type": "sedan" },
+      { "name": "S7", "vehicle_type": "sedan" },
+      { "name": "S8", "vehicle_type": "sedan" },
+      { "name": "SQ5", "vehicle_type": "suv" },
+      { "name": "SQ7", "vehicle_type": "suv" },
+      { "name": "SQ8", "vehicle_type": "suv" }
+    ]
+  },
+  {
+    "brand": "BAIC",
+    "is_premium": false,
+    "models": [
+      { "name": "BJ20", "vehicle_type": "suv" },
+      { "name": "BJ40", "vehicle_type": "suv" },
+      { "name": "BJ80", "vehicle_type": "suv" },
+      { "name": "BJ90", "vehicle_type": "suv" },
+      { "name": "X25", "vehicle_type": "suv" },
+      { "name": "X35", "vehicle_type": "suv" },
+      { "name": "X55", "vehicle_type": "suv" },
+      { "name": "U5", "vehicle_type": "suv" },
+      { "name": "U7", "vehicle_type": "sedan" }
+    ]
+  },
+  {
+    "brand": "BMW",
+    "is_premium": true,
+    "models": [
+      { "name": "1 Series", "vehicle_type": "hatchback" },
+      { "name": "2 Series", "vehicle_type": "coupe" },
+      { "name": "3 Series", "vehicle_type": "sedan" },
+      { "name": "4 Series", "vehicle_type": "coupe" },
+      { "name": "5 Series", "vehicle_type": "sedan" },
+      { "name": "6 Series", "vehicle_type": "coupe" },
+      { "name": "7 Series", "vehicle_type": "sedan" },
+      { "name": "8 Series", "vehicle_type": "coupe" },
+      { "name": "X1", "vehicle_type": "suv" },
+      { "name": "X2", "vehicle_type": "suv" },
+      { "name": "X3", "vehicle_type": "suv" },
+      { "name": "X4", "vehicle_type": "suv" },
+      { "name": "X5", "vehicle_type": "suv" },
+      { "name": "X6", "vehicle_type": "suv" },
+      { "name": "X7", "vehicle_type": "suv" },
+      { "name": "Z4", "vehicle_type": "coupe" },
+      { "name": "i3", "vehicle_type": "hatchback" },
+      { "name": "i4", "vehicle_type": "sedan" },
+      { "name": "iX", "vehicle_type": "suv" },
+      { "name": "iX3", "vehicle_type": "suv" },
+      { "name": "M2", "vehicle_type": "coupe" },
+      { "name": "M3", "vehicle_type": "sedan" },
+      { "name": "M4", "vehicle_type": "coupe" },
+      { "name": "M5", "vehicle_type": "sedan" },
+      { "name": "M6", "vehicle_type": "coupe" },
+      { "name": "M8", "vehicle_type": "coupe" },
+      { "name": "X3 M", "vehicle_type": "suv" },
+      { "name": "X4 M", "vehicle_type": "suv" },
+      { "name": "X5 M", "vehicle_type": "suv" },
+      { "name": "X6 M", "vehicle_type": "suv" }
+    ]
+  },
+  {
+    "brand": "Brilliance",
+    "is_premium": false,
+    "models": [
+      { "name": "V3", "vehicle_type": "sedan" },
+      { "name": "V5", "vehicle_type": "suv" },
+      { "name": "V6", "vehicle_type": "sedan" },
+      { "name": "V7", "vehicle_type": "suv" },
+      { "name": "H230", "vehicle_type": "sedan" },
+      { "name": "H330", "vehicle_type": "sedan" },
+      { "name": "H530", "vehicle_type": "sedan" }
+    ]
+  },
+  {
+    "brand": "BYD",
+    "is_premium": false,
+    "models": [
+      { "name": "Atto 3", "vehicle_type": "suv" },
+      { "name": "Dolphin", "vehicle_type": "hatchback" },
+      { "name": "Han", "vehicle_type": "sedan" },
+      { "name": "Qin", "vehicle_type": "sedan" },
+      { "name": "Song", "vehicle_type": "suv" },
+      { "name": "Tang", "vehicle_type": "suv" },
+      { "name": "Yuan", "vehicle_type": "suv" },
+      { "name": "E2", "vehicle_type": "hatchback" },
+      { "name": "E6", "vehicle_type": "suv" },
+      { "name": "F3", "vehicle_type": "sedan" },
+      { "name": "F5", "vehicle_type": "sedan" },
+      { "name": "F6", "vehicle_type": "sedan" },
+      { "name": "G3", "vehicle_type": "sedan" },
+      { "name": "G5", "vehicle_type": "sedan" },
+      { "name": "S6", "vehicle_type": "suv" },
+      { "name": "S7", "vehicle_type": "suv" },
+      { "name": "Seal", "vehicle_type": "sedan" }
+    ]
+  },
+  {
+    "brand": "Cadillac",
+    "is_premium": true,
+    "models": [
+      { "name": "CT4", "vehicle_type": "sedan" },
+      { "name": "CT5", "vehicle_type": "sedan" },
+      { "name": "CT6", "vehicle_type": "sedan" },
+      { "name": "Escalade", "vehicle_type": "suv" },
+      { "name": "XT4", "vehicle_type": "suv" },
+      { "name": "XT5", "vehicle_type": "suv" },
+      { "name": "XT6", "vehicle_type": "suv" },
+      { "name": "XTS", "vehicle_type": "sedan" },
+      { "name": "ATS", "vehicle_type": "sedan" },
+      { "name": "CTS", "vehicle_type": "sedan" }
+    ]
+  },
+  {
+    "brand": "Changan",
+    "is_premium": false,
+    "models": [
+      { "name": "Alsvin", "vehicle_type": "sedan" },
+      { "name": "CS15", "vehicle_type": "suv" },
+      { "name": "CS35 Plus", "vehicle_type": "suv" },
+      { "name": "CS55", "vehicle_type": "suv" },
+      { "name": "CS55 Plus", "vehicle_type": "suv" },
+      { "name": "CS75", "vehicle_type": "suv" },
+      { "name": "CS75 Plus", "vehicle_type": "suv" },
+      { "name": "CS85", "vehicle_type": "suv" },
+      { "name": "CS95", "vehicle_type": "suv" },
+      { "name": "Eado", "vehicle_type": "sedan" },
+      { "name": "Hunter", "vehicle_type": "pickup" },
+      { "name": "UNI-K", "vehicle_type": "suv" },
+      { "name": "UNI-T", "vehicle_type": "suv" },
+      { "name": "UNI-V", "vehicle_type": "sedan" },
+      { "name": "Benben", "vehicle_type": "hatchback" },
+      { "name": "Raeton", "vehicle_type": "sedan" }
+    ]
+  },
+  {
+    "brand": "Chery",
+    "is_premium": false,
+    "models": [
+      { "name": "Arrizo 5", "vehicle_type": "sedan" },
+      { "name": "Arrizo 6", "vehicle_type": "sedan" },
+      { "name": "Arrizo 8", "vehicle_type": "sedan" },
+      { "name": "QQ", "vehicle_type": "hatchback" },
+      { "name": "A3", "vehicle_type": "sedan" },
+      { "name": "E5", "vehicle_type": "sedan" },
+      { "name": "Tiggo 2", "vehicle_type": "suv" },
+      { "name": "Tiggo 3", "vehicle_type": "suv" },
+      { "name": "Tiggo 4 Pro", "vehicle_type": "suv" },
+      { "name": "Tiggo 5", "vehicle_type": "suv" },
+      { "name": "Tiggo 7 Pro", "vehicle_type": "suv" },
+      { "name": "Tiggo 8", "vehicle_type": "suv" },
+      { "name": "Tiggo 8 Pro", "vehicle_type": "suv" },
+      { "name": "Tiggo 8 Pro Max", "vehicle_type": "suv" },
+      { "name": "Tiggo 9", "vehicle_type": "suv" }
+    ]
+  },
+  {
+    "brand": "Chevrolet",
+    "is_premium": false,
+    "models": [
+      { "name": "Aveo", "vehicle_type": "sedan" },
+      { "name": "Blazer", "vehicle_type": "suv" },
+      { "name": "Camaro", "vehicle_type": "coupe" },
+      { "name": "Cobalt", "vehicle_type": "sedan" },
+      { "name": "Colorado", "vehicle_type": "pickup" },
+      { "name": "Corvette", "vehicle_type": "coupe" },
+      { "name": "Cruze", "vehicle_type": "sedan" },
+      { "name": "Equinox", "vehicle_type": "suv" },
+      { "name": "Impala", "vehicle_type": "sedan" },
+      { "name": "Malibu", "vehicle_type": "sedan" },
+      { "name": "Niva", "vehicle_type": "suv" },
+      { "name": "Silverado", "vehicle_type": "pickup" },
+      { "name": "Sonic", "vehicle_type": "sedan" },
+      { "name": "Spark", "vehicle_type": "hatchback" },
+      { "name": "Suburban", "vehicle_type": "suv" },
+      { "name": "Tahoe", "vehicle_type": "suv" },
+      { "name": "Trailblazer", "vehicle_type": "suv" },
+      { "name": "Traverse", "vehicle_type": "suv" },
+      { "name": "Trax", "vehicle_type": "suv" }
+    ]
+  },
+  {
+    "brand": "Chrysler",
+    "is_premium": false,
+    "models": [
+      { "name": "200", "vehicle_type": "sedan" },
+      { "name": "300", "vehicle_type": "sedan" },
+      { "name": "Pacifica", "vehicle_type": "minivan" },
+      { "name": "Pacifica Hybrid", "vehicle_type": "minivan" },
+      { "name": "Voyager", "vehicle_type": "minivan" }
+    ]
+  },
+  {
+    "brand": "Citroen",
+    "is_premium": false,
+    "models": [
+      { "name": "C3", "vehicle_type": "hatchback" },
+      { "name": "C4", "vehicle_type": "hatchback" },
+      { "name": "C5", "vehicle_type": "sedan" },
+      { "name": "C5 Aircross", "vehicle_type": "suv" },
+      { "name": "C6", "vehicle_type": "sedan" },
+      { "name": "Berlingo", "vehicle_type": "van" },
+      { "name": "Jumper", "vehicle_type": "van" },
+      { "name": "DS3", "vehicle_type": "hatchback" },
+      { "name": "DS4", "vehicle_type": "hatchback" },
+      { "name": "DS5", "vehicle_type": "hatchback" }
+    ]
+  },
+  {
+    "brand": "Dacia",
+    "is_premium": false,
+    "models": [
+      { "name": "Duster", "vehicle_type": "suv" },
+      { "name": "Logan", "vehicle_type": "sedan" },
+      { "name": "Sandero", "vehicle_type": "hatchback" },
+      { "name": "Lodgy", "vehicle_type": "minivan" },
+      { "name": "Dokker", "vehicle_type": "van" }
+    ]
+  },
+  {
+    "brand": "Dodge",
+    "is_premium": false,
+    "models": [
+      { "name": "Challenger", "vehicle_type": "coupe" },
+      { "name": "Charger", "vehicle_type": "sedan" },
+      { "name": "Dart", "vehicle_type": "sedan" },
+      { "name": "Durango", "vehicle_type": "suv" },
+      { "name": "Grand Caravan", "vehicle_type": "minivan" },
+      { "name": "Journey", "vehicle_type": "suv" },
+      { "name": "Viper", "vehicle_type": "coupe" }
+    ]
+  },
+  {
+    "brand": "Dongfeng",
+    "is_premium": false,
+    "models": [
+      { "name": "AX3", "vehicle_type": "suv" },
+      { "name": "AX5", "vehicle_type": "suv" },
+      { "name": "AX7", "vehicle_type": "suv" },
+      { "name": "S30", "vehicle_type": "sedan" },
+      { "name": "A30", "vehicle_type": "sedan" },
+      { "name": "H30", "vehicle_type": "hatchback" },
+      { "name": "Fengshen", "vehicle_type": "sedan" },
+      { "name": "E70", "vehicle_type": "suv" }
+    ]
+  },
+  {
+    "brand": "Exeed",
+    "is_premium": false,
+    "models": [
+      { "name": "LX", "vehicle_type": "suv" },
+      { "name": "RX", "vehicle_type": "suv" },
+      { "name": "TX", "vehicle_type": "suv" },
+      { "name": "TXL", "vehicle_type": "suv" },
+      { "name": "VX", "vehicle_type": "suv" }
+    ]
+  },
+  {
+    "brand": "FAW",
+    "is_premium": false,
+    "models": [
+      { "name": "Bestune T77", "vehicle_type": "suv" },
+      { "name": "Bestune T99", "vehicle_type": "suv" },
+      { "name": "Besturn X40", "vehicle_type": "suv" },
+      { "name": "Besturn X80", "vehicle_type": "suv" },
+      { "name": "B30", "vehicle_type": "sedan" },
+      { "name": "B50", "vehicle_type": "sedan" },
+      { "name": "B70", "vehicle_type": "sedan" },
+      { "name": "Oley", "vehicle_type": "sedan" }
+    ]
+  },
+  {
+    "brand": "Fiat",
+    "is_premium": false,
+    "models": [
+      { "name": "500", "vehicle_type": "hatchback" },
+      { "name": "500X", "vehicle_type": "suv" },
+      { "name": "Bravo", "vehicle_type": "hatchback" },
+      { "name": "Doblo", "vehicle_type": "van" },
+      { "name": "Ducato", "vehicle_type": "van" },
+      { "name": "Fullback", "vehicle_type": "pickup" },
+      { "name": "Panda", "vehicle_type": "hatchback" },
+      { "name": "Punto", "vehicle_type": "hatchback" },
+      { "name": "Tipo", "vehicle_type": "hatchback" }
+    ]
+  },
+  {
+    "brand": "Ford",
+    "is_premium": false,
+    "models": [
+      { "name": "Bronco", "vehicle_type": "suv" },
+      { "name": "Bronco Sport", "vehicle_type": "suv" },
+      { "name": "Edge", "vehicle_type": "suv" },
+      { "name": "Edge ST", "vehicle_type": "suv" },
+      { "name": "EcoSport", "vehicle_type": "suv" },
+      { "name": "Escape", "vehicle_type": "suv" },
+      { "name": "Expedition", "vehicle_type": "suv" },
+      { "name": "Explorer", "vehicle_type": "suv" },
+      { "name": "F-150", "vehicle_type": "pickup" },
+      { "name": "F-250", "vehicle_type": "pickup" },
+      { "name": "F-350", "vehicle_type": "pickup" },
+      { "name": "Fiesta", "vehicle_type": "hatchback" },
+      { "name": "Focus", "vehicle_type": "sedan" },
+      { "name": "Fusion", "vehicle_type": "sedan" },
+      { "name": "Kuga", "vehicle_type": "suv" },
+      { "name": "Mondeo", "vehicle_type": "sedan" },
+      { "name": "Mustang", "vehicle_type": "coupe" },
+      { "name": "Ranger", "vehicle_type": "pickup" },
+      { "name": "Transit", "vehicle_type": "van" }
+    ]
+  },
+  {
+    "brand": "GAC",
+    "is_premium": false,
+    "models": [
+      { "name": "GA4", "vehicle_type": "sedan" },
+      { "name": "GA6", "vehicle_type": "sedan" },
+      { "name": "GA8", "vehicle_type": "sedan" },
+      { "name": "GN8", "vehicle_type": "minivan" },
+      { "name": "GS5", "vehicle_type": "suv" },
+      { "name": "GS8", "vehicle_type": "suv" },
+      { "name": "M8", "vehicle_type": "sedan" }
+    ]
+  },
+  {
+    "brand": "GAZ",
+    "is_premium": false,
+    "models": [
+      { "name": "Газель", "vehicle_type": "van" },
+      { "name": "Газель Next", "vehicle_type": "van" },
+      { "name": "Соболь", "vehicle_type": "van" },
+      { "name": "Соболь Next", "vehicle_type": "van" },
+      { "name": "Валдай", "vehicle_type": "truck" },
+      { "name": "Волга", "vehicle_type": "sedan" },
+      { "name": "3102", "vehicle_type": "sedan" },
+      { "name": "3110", "vehicle_type": "sedan" },
+      { "name": "31105", "vehicle_type": "sedan" }
+    ]
+  },
+  {
+    "brand": "Geely",
+    "is_premium": false,
+    "models": [
+      { "name": "Atlas", "vehicle_type": "suv" },
+      { "name": "Atlas Pro", "vehicle_type": "suv" },
+      { "name": "Boyue", "vehicle_type": "suv" },
+      { "name": "Coolray", "vehicle_type": "suv" },
+      { "name": "Emgrand", "vehicle_type": "sedan" },
+      { "name": "GC9", "vehicle_type": "sedan" },
+      { "name": "Geometry A", "vehicle_type": "sedan" },
+      { "name": "Geometry C", "vehicle_type": "suv" },
+      { "name": "MK", "vehicle_type": "sedan" },
+      { "name": "Monjaro", "vehicle_type": "suv" },
+      { "name": "Okavango", "vehicle_type": "suv" },
+      { "name": "Preface", "vehicle_type": "sedan" },
+      { "name": "Tugella", "vehicle_type": "suv" },
+      { "name": "Vision", "vehicle_type": "sedan" }
+    ]
+  },
+  {
+    "brand": "Genesis",
+    "is_premium": true,
+    "models": [
+      { "name": "G70", "vehicle_type": "sedan" },
+      { "name": "G80", "vehicle_type": "sedan" },
+      { "name": "G90", "vehicle_type": "sedan" },
+      { "name": "GV60", "vehicle_type": "suv" },
+      { "name": "GV70", "vehicle_type": "suv" },
+      { "name": "GV80", "vehicle_type": "suv" }
+    ]
+  },
+  {
+    "brand": "GMC",
+    "is_premium": false,
+    "models": [
+      { "name": "Acadia", "vehicle_type": "suv" },
+      { "name": "Canyon", "vehicle_type": "pickup" },
+      { "name": "Envoy", "vehicle_type": "suv" },
+      { "name": "Sierra 1500", "vehicle_type": "pickup" },
+      { "name": "Sierra 2500", "vehicle_type": "pickup" },
+      { "name": "Sierra 3500", "vehicle_type": "pickup" },
+      { "name": "Terrain", "vehicle_type": "suv" },
+      { "name": "Yukon", "vehicle_type": "suv" },
+      { "name": "Yukon XL", "vehicle_type": "suv" }
+    ]
+  },
+  {
+    "brand": "Great Wall",
+    "is_premium": false,
+    "models": [
+      { "name": "Cannon", "vehicle_type": "pickup" },
+      { "name": "Haval H6", "vehicle_type": "suv" },
+      { "name": "Haval H9", "vehicle_type": "suv" },
+      { "name": "Poer", "vehicle_type": "pickup" },
+      { "name": "Steed", "vehicle_type": "pickup" },
+      { "name": "Wingle 5", "vehicle_type": "pickup" },
+      { "name": "Wingle 7", "vehicle_type": "pickup" }
+    ]
+  },
+  {
+    "brand": "Haval",
+    "is_premium": false,
+    "models": [
+      { "name": "Big Dog", "vehicle_type": "suv" },
+      { "name": "Dargo", "vehicle_type": "suv" },
+      { "name": "F5", "vehicle_type": "suv" },
+      { "name": "F7", "vehicle_type": "suv" },
+      { "name": "F7x", "vehicle_type": "suv" },
+      { "name": "H2", "vehicle_type": "suv" },
+      { "name": "H3", "vehicle_type": "suv" },
+      { "name": "H5", "vehicle_type": "suv" },
+      { "name": "H6", "vehicle_type": "suv" },
+      { "name": "H8", "vehicle_type": "suv" },
+      { "name": "H9", "vehicle_type": "suv" },
+      { "name": "Jolion", "vehicle_type": "suv" },
+      { "name": "M6", "vehicle_type": "suv" }
+    ]
+  },
+  {
+    "brand": "Honda",
+    "is_premium": false,
+    "models": [
+      { "name": "Accord", "vehicle_type": "sedan" },
+      { "name": "City", "vehicle_type": "sedan" },
+      { "name": "Civic", "vehicle_type": "sedan" },
+      { "name": "CR-V", "vehicle_type": "suv" },
+      { "name": "Element", "vehicle_type": "suv" },
+      { "name": "Fit", "vehicle_type": "hatchback" },
+      { "name": "HR-V", "vehicle_type": "suv" },
+      { "name": "Insight", "vehicle_type": "sedan" },
+      { "name": "Jazz", "vehicle_type": "hatchback" },
+      { "name": "Odyssey", "vehicle_type": "minivan" },
+      { "name": "Passport", "vehicle_type": "suv" },
+      { "name": "Pilot", "vehicle_type": "suv" },
+      { "name": "Ridgeline", "vehicle_type": "pickup" }
+    ]
+  },
+  {
+    "brand": "Hongqi",
+    "is_premium": true,
+    "models": [
+      { "name": "E-HS9", "vehicle_type": "suv" },
+      { "name": "H5", "vehicle_type": "sedan" },
+      { "name": "H7", "vehicle_type": "sedan" },
+      { "name": "H9", "vehicle_type": "sedan" },
+      { "name": "HS5", "vehicle_type": "suv" },
+      { "name": "HS7", "vehicle_type": "suv" },
+      { "name": "L5", "vehicle_type": "sedan" }
+    ]
+  },
+  {
+    "brand": "Hyundai",
+    "is_premium": false,
+    "models": [
+      { "name": "Accent", "vehicle_type": "sedan" },
+      { "name": "Creta", "vehicle_type": "suv" },
+      { "name": "Elantra", "vehicle_type": "sedan" },
+      { "name": "Genesis", "vehicle_type": "sedan" },
+      { "name": "H-1", "vehicle_type": "van" },
+      { "name": "i20", "vehicle_type": "hatchback" },
+      { "name": "i30", "vehicle_type": "hatchback" },
+      { "name": "i40", "vehicle_type": "sedan" },
+      { "name": "Ioniq 5", "vehicle_type": "suv" },
+      { "name": "Ioniq 6", "vehicle_type": "sedan" },
+      { "name": "Kona", "vehicle_type": "suv" },
+      { "name": "Palisade", "vehicle_type": "suv" },
+      { "name": "Santa Cruz", "vehicle_type": "pickup" },
+      { "name": "Santa Fe", "vehicle_type": "suv" },
+      { "name": "Solaris", "vehicle_type": "sedan" },
+      { "name": "Sonata", "vehicle_type": "sedan" },
+      { "name": "Staria", "vehicle_type": "van" },
+      { "name": "Tucson", "vehicle_type": "suv" },
+      { "name": "Veloster", "vehicle_type": "hatchback" }
+    ]
+  },
+  {
+    "brand": "Infiniti",
+    "is_premium": true,
+    "models": [
+      { "name": "Q50", "vehicle_type": "sedan" },
+      { "name": "Q60", "vehicle_type": "coupe" },
+      { "name": "Q70", "vehicle_type": "sedan" },
+      { "name": "QX30", "vehicle_type": "suv" },
+      { "name": "QX50", "vehicle_type": "suv" },
+      { "name": "QX55", "vehicle_type": "suv" },
+      { "name": "QX60", "vehicle_type": "suv" },
+      { "name": "QX70", "vehicle_type": "suv" },
+      { "name": "QX80", "vehicle_type": "suv" }
+    ]
+  },
+  {
+    "brand": "JAC",
+    "is_premium": false,
+    "models": [
+      { "name": "J2", "vehicle_type": "hatchback" },
+      { "name": "J3", "vehicle_type": "sedan" },
+      { "name": "J5", "vehicle_type": "sedan" },
+      { "name": "J7", "vehicle_type": "suv" },
+      { "name": "JS4", "vehicle_type": "suv" },
+      { "name": "JS6", "vehicle_type": "suv" },
+      { "name": "S2", "vehicle_type": "suv" },
+      { "name": "S3", "vehicle_type": "suv" },
+      { "name": "S5", "vehicle_type": "suv" },
+      { "name": "T6", "vehicle_type": "pickup" },
+      { "name": "T8 Pro", "vehicle_type": "pickup" }
+    ]
+  },
+  {
+    "brand": "Jaguar",
+    "is_premium": true,
+    "models": [
+      { "name": "E-Pace", "vehicle_type": "suv" },
+      { "name": "F-Pace", "vehicle_type": "suv" },
+      { "name": "F-Type", "vehicle_type": "coupe" },
+      { "name": "I-Pace", "vehicle_type": "suv" },
+      { "name": "XE", "vehicle_type": "sedan" },
+      { "name": "XF", "vehicle_type": "sedan" },
+      { "name": "XJ", "vehicle_type": "sedan" },
+      { "name": "XK", "vehicle_type": "coupe" }
+    ]
+  },
+  {
+    "brand": "Jeep",
+    "is_premium": false,
+    "models": [
+      { "name": "Cherokee", "vehicle_type": "suv" },
+      { "name": "Commander", "vehicle_type": "suv" },
+      { "name": "Compass", "vehicle_type": "suv" },
+      { "name": "Gladiator", "vehicle_type": "pickup" },
+      { "name": "Grand Cherokee", "vehicle_type": "suv" },
+      { "name": "Liberty", "vehicle_type": "suv" },
+      { "name": "Patriot", "vehicle_type": "suv" },
+      { "name": "Renegade", "vehicle_type": "suv" },
+      { "name": "Wrangler", "vehicle_type": "suv" }
+    ]
+  },
+  {
+    "brand": "Jetour",
+    "is_premium": false,
+    "models": [
+      { "name": "Dashing", "vehicle_type": "suv" },
+      { "name": "T2", "vehicle_type": "suv" },
+      { "name": "X70", "vehicle_type": "suv" },
+      { "name": "X70 Plus", "vehicle_type": "suv" },
+      { "name": "X90 Plus", "vehicle_type": "suv" },
+      { "name": "X95", "vehicle_type": "suv" }
+    ]
+  },
+  {
+    "brand": "Kaiyi",
+    "is_premium": false,
+    "models": [
+      { "name": "E5", "vehicle_type": "sedan" },
+      { "name": "X3", "vehicle_type": "suv" },
+      { "name": "X3 Pro", "vehicle_type": "suv" },
+      { "name": "X5", "vehicle_type": "suv" }
+    ]
+  },
+  {
+    "brand": "Kia",
+    "is_premium": false,
+    "models": [
+      { "name": "Carnival", "vehicle_type": "minivan" },
+      { "name": "Ceed", "vehicle_type": "hatchback" },
+      { "name": "Cerato", "vehicle_type": "sedan" },
+      { "name": "EV6", "vehicle_type": "suv" },
+      { "name": "Forte", "vehicle_type": "sedan" },
+      { "name": "K5", "vehicle_type": "sedan" },
+      { "name": "Mohave", "vehicle_type": "suv" },
+      { "name": "Optima", "vehicle_type": "sedan" },
+      { "name": "Picanto", "vehicle_type": "hatchback" },
+      { "name": "Rio", "vehicle_type": "sedan" },
+      { "name": "Seltos", "vehicle_type": "suv" },
+      { "name": "Sorento", "vehicle_type": "suv" },
+      { "name": "Soul", "vehicle_type": "hatchback" },
+      { "name": "Sportage", "vehicle_type": "suv" },
+      { "name": "Stinger", "vehicle_type": "sedan" },
+      { "name": "Telluride", "vehicle_type": "suv" }
+    ]
+  },
+  {
+    "brand": "Lada",
+    "is_premium": false,
+    "models": [
+      { "name": "Granta", "vehicle_type": "sedan" },
+      { "name": "Granta Sedan", "vehicle_type": "sedan" },
+      { "name": "Granta Liftback", "vehicle_type": "hatchback" },
+      { "name": "Granta Sport", "vehicle_type": "sedan" },
+      { "name": "Vesta", "vehicle_type": "sedan" },
+      { "name": "Vesta Sedan", "vehicle_type": "sedan" },
+      { "name": "Vesta SW", "vehicle_type": "wagon" },
+      { "name": "Vesta SW Cross", "vehicle_type": "wagon" },
+      { "name": "Vesta Cross", "vehicle_type": "sedan" },
+      { "name": "XRay", "vehicle_type": "suv" },
+      { "name": "XRay Cross", "vehicle_type": "suv" },
+      { "name": "Niva", "vehicle_type": "suv" },
+      { "name": "Niva Legend", "vehicle_type": "suv" },
+      { "name": "Niva Travel", "vehicle_type": "suv" },
+      { "name": "Niva Urban", "vehicle_type": "suv" },
+      { "name": "Largus", "vehicle_type": "wagon" },
+      { "name": "Largus Cross", "vehicle_type": "wagon" },
+      { "name": "Kalina", "vehicle_type": "hatchback" },
+      { "name": "Kalina Hatchback", "vehicle_type": "hatchback" },
+      { "name": "Kalina Cross", "vehicle_type": "hatchback" },
+      { "name": "Kalina Sport", "vehicle_type": "hatchback" },
+      { "name": "Priora", "vehicle_type": "sedan" },
+      { "name": "Priora Sedan", "vehicle_type": "sedan" },
+      { "name": "Priora Hatchback", "vehicle_type": "hatchback" },
+      { "name": "Priora Coupe", "vehicle_type": "coupe" },
+      { "name": "2110", "vehicle_type": "sedan" },
+      { "name": "2111", "vehicle_type": "wagon" },
+      { "name": "2112", "vehicle_type": "hatchback" },
+      { "name": "2107", "vehicle_type": "sedan" },
+      { "name": "2105", "vehicle_type": "sedan" },
+      { "name": "2104", "vehicle_type": "wagon" },
+      { "name": "2106", "vehicle_type": "sedan" },
+      { "name": "2101", "vehicle_type": "sedan" },
+      { "name": "2102", "vehicle_type": "wagon" },
+      { "name": "2103", "vehicle_type": "sedan" },
+      { "name": "4x4", "vehicle_type": "suv" },
+      { "name": "Samara", "vehicle_type": "hatchback" },
+      { "name": "2108", "vehicle_type": "hatchback" },
+      { "name": "2109", "vehicle_type": "hatchback" },
+      { "name": "21099", "vehicle_type": "sedan" },
+      { "name": "Oka", "vehicle_type": "hatchback" }
+    ]
+  },
+  {
+    "brand": "Land Rover",
+    "is_premium": true,
+    "models": [
+      { "name": "Defender", "vehicle_type": "suv" },
+      { "name": "Discovery", "vehicle_type": "suv" },
+      { "name": "Discovery Sport", "vehicle_type": "suv" },
+      { "name": "Freelander", "vehicle_type": "suv" },
+      { "name": "Range Rover", "vehicle_type": "suv" },
+      { "name": "Range Rover Evoque", "vehicle_type": "suv" },
+      { "name": "Range Rover Sport", "vehicle_type": "suv" },
+      { "name": "Range Rover Velar", "vehicle_type": "suv" }
+    ]
+  },
+  {
+    "brand": "Lexus",
+    "is_premium": true,
+    "models": [
+      { "name": "CT", "vehicle_type": "hatchback" },
+      { "name": "ES", "vehicle_type": "sedan" },
+      { "name": "GS", "vehicle_type": "sedan" },
+      { "name": "GX", "vehicle_type": "suv" },
+      { "name": "IS", "vehicle_type": "sedan" },
+      { "name": "LC", "vehicle_type": "coupe" },
+      { "name": "LS", "vehicle_type": "sedan" },
+      { "name": "LX", "vehicle_type": "suv" },
+      { "name": "NX", "vehicle_type": "suv" },
+      { "name": "RC", "vehicle_type": "coupe" },
+      { "name": "RX", "vehicle_type": "suv" },
+      { "name": "UX", "vehicle_type": "suv" }
+    ]
+  },
+  {
+    "brand": "Lifan",
+    "is_premium": false,
+    "models": [
+      { "name": "Breez", "vehicle_type": "sedan" },
+      { "name": "Cebrium", "vehicle_type": "sedan" },
+      { "name": "Smily", "vehicle_type": "hatchback" },
+      { "name": "Solano", "vehicle_type": "sedan" },
+      { "name": "X50", "vehicle_type": "suv" },
+      { "name": "X60", "vehicle_type": "suv" },
+      { "name": "X70", "vehicle_type": "suv" },
+      { "name": "X80", "vehicle_type": "suv" }
+    ]
+  },
+  {
+    "brand": "Lincoln",
+    "is_premium": true,
+    "models": [
+      { "name": "Aviator", "vehicle_type": "suv" },
+      { "name": "Continental", "vehicle_type": "sedan" },
+      { "name": "Corsair", "vehicle_type": "suv" },
+      { "name": "MKC", "vehicle_type": "suv" },
+      { "name": "MKT", "vehicle_type": "suv" },
+      { "name": "MKZ", "vehicle_type": "sedan" },
+      { "name": "Nautilus", "vehicle_type": "suv" },
+      { "name": "Navigator", "vehicle_type": "suv" }
+    ]
+  },
+  {
+    "brand": "Lixiang (Li Auto)",
+    "is_premium": false,
+    "models": [
+      { "name": "L7", "vehicle_type": "suv" },
+      { "name": "L8", "vehicle_type": "suv" },
+      { "name": "L9", "vehicle_type": "suv" },
+      { "name": "One", "vehicle_type": "suv" }
+    ]
+  },
+  {
+    "brand": "Mazda",
+    "is_premium": false,
+    "models": [
+      { "name": "3", "vehicle_type": "sedan" },
+      { "name": "6", "vehicle_type": "sedan" },
+      { "name": "BT-50", "vehicle_type": "pickup" },
+      { "name": "CX-3", "vehicle_type": "suv" },
+      { "name": "CX-4", "vehicle_type": "suv" },
+      { "name": "CX-30", "vehicle_type": "suv" },
+      { "name": "CX-5", "vehicle_type": "suv" },
+      { "name": "CX-8", "vehicle_type": "suv" },
+      { "name": "CX-9", "vehicle_type": "suv" },
+      { "name": "MX-5 Miata", "vehicle_type": "coupe" }
+    ]
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "is_premium": true,
+    "models": [
+      { "name": "A-Class", "vehicle_type": "hatchback" },
+      { "name": "AMG GT", "vehicle_type": "coupe" },
+      { "name": "B-Class", "vehicle_type": "hatchback" },
+      { "name": "C-Class", "vehicle_type": "sedan" },
+      { "name": "CLA", "vehicle_type": "sedan" },
+      { "name": "CLS", "vehicle_type": "sedan" },
+      { "name": "E-Class", "vehicle_type": "sedan" },
+      { "name": "EQE", "vehicle_type": "sedan" },
+      { "name": "EQC", "vehicle_type": "suv" },
+      { "name": "EQS", "vehicle_type": "sedan" },
+      { "name": "G-Class", "vehicle_type": "suv" },
+      { "name": "GLA", "vehicle_type": "suv" },
+      { "name": "GLB", "vehicle_type": "suv" },
+      { "name": "GLC", "vehicle_type": "suv" },
+      { "name": "GLE", "vehicle_type": "suv" },
+      { "name": "GLS", "vehicle_type": "suv" },
+      { "name": "GL", "vehicle_type": "suv" },
+      { "name": "ML", "vehicle_type": "suv" },
+      { "name": "R-Class", "vehicle_type": "minivan" },
+      { "name": "S-Class", "vehicle_type": "sedan" },
+      { "name": "SL", "vehicle_type": "coupe" },
+      { "name": "Sprinter", "vehicle_type": "van" },
+      { "name": "Vito", "vehicle_type": "van" }
+    ]
+  },
+  {
+    "brand": "MG",
+    "is_premium": false,
+    "models": [
+      { "name": "3", "vehicle_type": "hatchback" },
+      { "name": "5", "vehicle_type": "sedan" },
+      { "name": "6", "vehicle_type": "sedan" },
+      { "name": "HS", "vehicle_type": "suv" },
+      { "name": "RX5", "vehicle_type": "suv" },
+      { "name": "RX8", "vehicle_type": "suv" },
+      { "name": "ZS", "vehicle_type": "suv" }
+    ]
+  },
+  {
+    "brand": "Mitsubishi",
+    "is_premium": false,
+    "models": [
+      { "name": "ASX", "vehicle_type": "suv" },
+      { "name": "Eclipse", "vehicle_type": "coupe" },
+      { "name": "Eclipse Cross", "vehicle_type": "suv" },
+      { "name": "Galant", "vehicle_type": "sedan" },
+      { "name": "L200", "vehicle_type": "pickup" },
+      { "name": "Lancer", "vehicle_type": "sedan" },
+      { "name": "Mirage", "vehicle_type": "hatchback" },
+      { "name": "Montero", "vehicle_type": "suv" },
+      { "name": "Outlander", "vehicle_type": "suv" },
+      { "name": "Pajero", "vehicle_type": "suv" },
+      { "name": "Pajero Sport", "vehicle_type": "suv" }
+    ]
+  },
+  {
+    "brand": "NIO",
+    "is_premium": true,
+    "models": [
+      { "name": "EC6", "vehicle_type": "suv" },
+      { "name": "EC7", "vehicle_type": "suv" },
+      { "name": "ES6", "vehicle_type": "suv" },
+      { "name": "ES7", "vehicle_type": "suv" },
+      { "name": "ES8", "vehicle_type": "suv" },
+      { "name": "ET5", "vehicle_type": "sedan" },
+      { "name": "ET7", "vehicle_type": "sedan" }
+    ]
+  },
+  {
+    "brand": "Nissan",
+    "is_premium": false,
+    "models": [
+      { "name": "370Z", "vehicle_type": "coupe" },
+      { "name": "Altima", "vehicle_type": "sedan" },
+      { "name": "Armada", "vehicle_type": "suv" },
+      { "name": "Frontier", "vehicle_type": "pickup" },
+      { "name": "GT-R", "vehicle_type": "coupe" },
+      { "name": "Juke", "vehicle_type": "suv" },
+      { "name": "Kicks", "vehicle_type": "suv" },
+      { "name": "Leaf", "vehicle_type": "hatchback" },
+      { "name": "Maxima", "vehicle_type": "sedan" },
+      { "name": "Murano", "vehicle_type": "suv" },
+      { "name": "Navara", "vehicle_type": "pickup" },
+      { "name": "Pathfinder", "vehicle_type": "suv" },
+      { "name": "Patrol", "vehicle_type": "suv" },
+      { "name": "Qashqai", "vehicle_type": "suv" },
+      { "name": "Rogue", "vehicle_type": "suv" },
+      { "name": "Sentra", "vehicle_type": "sedan" },
+      { "name": "Terrano", "vehicle_type": "suv" },
+      { "name": "Titan", "vehicle_type": "pickup" },
+      { "name": "Versa", "vehicle_type": "sedan" },
+      { "name": "X-Trail", "vehicle_type": "suv" }
+    ]
+  },
+  {
+    "brand": "OMODA",
+    "is_premium": false,
+    "models": [
+      { "name": "C5", "vehicle_type": "suv" },
+      { "name": "E5", "vehicle_type": "suv" },
+      { "name": "S5", "vehicle_type": "suv" }
+    ]
+  },
+  {
+    "brand": "Opel",
+    "is_premium": false,
+    "models": [
+      { "name": "Astra", "vehicle_type": "hatchback" },
+      { "name": "Combo", "vehicle_type": "van" },
+      { "name": "Corsa", "vehicle_type": "hatchback" },
+      { "name": "Crossland", "vehicle_type": "suv" },
+      { "name": "Grandland", "vehicle_type": "suv" },
+      { "name": "Insignia", "vehicle_type": "sedan" },
+      { "name": "Meriva", "vehicle_type": "minivan" },
+      { "name": "Mokka", "vehicle_type": "suv" },
+      { "name": "Vectra", "vehicle_type": "sedan" },
+      { "name": "Zafira", "vehicle_type": "minivan" }
+    ]
+  },
+  {
+    "brand": "Peugeot",
+    "is_premium": false,
+    "models": [
+      { "name": "2008", "vehicle_type": "suv" },
+      { "name": "208", "vehicle_type": "hatchback" },
+      { "name": "3008", "vehicle_type": "suv" },
+      { "name": "308", "vehicle_type": "hatchback" },
+      { "name": "4008", "vehicle_type": "suv" },
+      { "name": "407", "vehicle_type": "sedan" },
+      { "name": "5008", "vehicle_type": "suv" },
+      { "name": "508", "vehicle_type": "sedan" },
+      { "name": "Boxer", "vehicle_type": "van" },
+      { "name": "Expert", "vehicle_type": "van" },
+      { "name": "Partner", "vehicle_type": "van" }
+    ]
+  },
+  {
+    "brand": "Porsche",
+    "is_premium": true,
+    "models": [
+      { "name": "718 Boxster", "vehicle_type": "coupe" },
+      { "name": "718 Cayman", "vehicle_type": "coupe" },
+      { "name": "911", "vehicle_type": "coupe" },
+      { "name": "Boxster", "vehicle_type": "coupe" },
+      { "name": "Cayenne", "vehicle_type": "suv" },
+      { "name": "Cayman", "vehicle_type": "coupe" },
+      { "name": "Macan", "vehicle_type": "suv" },
+      { "name": "Panamera", "vehicle_type": "sedan" },
+      { "name": "Taycan", "vehicle_type": "sedan" }
+    ]
+  },
+  {
+    "brand": "Ram",
+    "is_premium": false,
+    "models": [
+      { "name": "1500", "vehicle_type": "pickup" },
+      { "name": "1500 Classic", "vehicle_type": "pickup" },
+      { "name": "2500", "vehicle_type": "pickup" },
+      { "name": "3500", "vehicle_type": "pickup" },
+      { "name": "ProMaster", "vehicle_type": "van" },
+      { "name": "ProMaster City", "vehicle_type": "van" }
+    ]
+  },
+  {
+    "brand": "Renault",
+    "is_premium": false,
+    "models": [
+      { "name": "Arkana", "vehicle_type": "suv" },
+      { "name": "Captur", "vehicle_type": "suv" },
+      { "name": "Clio", "vehicle_type": "hatchback" },
+      { "name": "Duster", "vehicle_type": "suv" },
+      { "name": "Fluence", "vehicle_type": "sedan" },
+      { "name": "Kadjar", "vehicle_type": "suv" },
+      { "name": "Kaptur", "vehicle_type": "suv" },
+      { "name": "Koleos", "vehicle_type": "suv" },
+      { "name": "Logan", "vehicle_type": "sedan" },
+      { "name": "Megane", "vehicle_type": "hatchback" },
+      { "name": "Sandero", "vehicle_type": "hatchback" },
+      { "name": "Scenic", "vehicle_type": "minivan" },
+      { "name": "Symbol", "vehicle_type": "sedan" }
+    ]
+  },
+  {
+    "brand": "Skoda",
+    "is_premium": false,
+    "models": [
+      { "name": "Fabia", "vehicle_type": "hatchback" },
+      { "name": "Kamiq", "vehicle_type": "suv" },
+      { "name": "Karoq", "vehicle_type": "suv" },
+      { "name": "Kodiaq", "vehicle_type": "suv" },
+      { "name": "Octavia", "vehicle_type": "sedan" },
+      { "name": "Rapid", "vehicle_type": "sedan" },
+      { "name": "Scala", "vehicle_type": "hatchback" },
+      { "name": "Superb", "vehicle_type": "sedan" },
+      { "name": "Yeti", "vehicle_type": "suv" }
+    ]
+  },
+  {
+    "brand": "Subaru",
+    "is_premium": false,
+    "models": [
+      { "name": "Ascent", "vehicle_type": "suv" },
+      { "name": "BRZ", "vehicle_type": "coupe" },
+      { "name": "Crosstrek", "vehicle_type": "suv" },
+      { "name": "Forester", "vehicle_type": "suv" },
+      { "name": "Impreza", "vehicle_type": "sedan" },
+      { "name": "Legacy", "vehicle_type": "sedan" },
+      { "name": "Outback", "vehicle_type": "suv" },
+      { "name": "Tribeca", "vehicle_type": "suv" },
+      { "name": "WRX", "vehicle_type": "sedan" },
+      { "name": "XV", "vehicle_type": "suv" }
+    ]
+  },
+  {
+    "brand": "Suzuki",
+    "is_premium": false,
+    "models": [
+      { "name": "Baleno", "vehicle_type": "hatchback" },
+      { "name": "Celerio", "vehicle_type": "hatchback" },
+      { "name": "Grand Vitara", "vehicle_type": "suv" },
+      { "name": "Ignis", "vehicle_type": "hatchback" },
+      { "name": "Jimny", "vehicle_type": "suv" },
+      { "name": "Swift", "vehicle_type": "hatchback" },
+      { "name": "SX4", "vehicle_type": "hatchback" },
+      { "name": "SX4 S-Cross", "vehicle_type": "suv" },
+      { "name": "Vitara", "vehicle_type": "suv" }
+    ]
+  },
+  {
+    "brand": "Tank",
+    "is_premium": false,
+    "models": [
+      { "name": "300", "vehicle_type": "suv" },
+      { "name": "500", "vehicle_type": "suv" },
+      { "name": "700", "vehicle_type": "suv" },
+      { "name": "800", "vehicle_type": "suv" }
+    ]
+  },
+  {
+    "brand": "Tesla",
+    "is_premium": true,
+    "models": [
+      { "name": "Cybertruck", "vehicle_type": "pickup" },
+      { "name": "Model 3", "vehicle_type": "sedan" },
+      { "name": "Model S", "vehicle_type": "sedan" },
+      { "name": "Model X", "vehicle_type": "suv" },
+      { "name": "Model Y", "vehicle_type": "suv" },
+      { "name": "Roadster", "vehicle_type": "coupe" }
+    ]
+  },
+  {
+    "brand": "Toyota",
+    "is_premium": false,
+    "models": [
+      { "name": "4Runner", "vehicle_type": "suv" },
+      { "name": "Aygo", "vehicle_type": "hatchback" },
+      { "name": "Avalon", "vehicle_type": "sedan" },
+      { "name": "Camry", "vehicle_type": "sedan" },
+      { "name": "C-HR", "vehicle_type": "suv" },
+      { "name": "Corolla", "vehicle_type": "sedan" },
+      { "name": "FJ Cruiser", "vehicle_type": "suv" },
+      { "name": "Fortuner", "vehicle_type": "suv" },
+      { "name": "Hilux", "vehicle_type": "pickup" },
+      { "name": "Highlander", "vehicle_type": "suv" },
+      { "name": "Land Cruiser", "vehicle_type": "suv" },
+      { "name": "Prado", "vehicle_type": "suv" },
+      { "name": "Prius", "vehicle_type": "hatchback" },
+      { "name": "RAV4", "vehicle_type": "suv" },
+      { "name": "Sequoia", "vehicle_type": "suv" },
+      { "name": "Sienna", "vehicle_type": "minivan" },
+      { "name": "Supra", "vehicle_type": "coupe" },
+      { "name": "Tacoma", "vehicle_type": "pickup" },
+      { "name": "Tundra", "vehicle_type": "pickup" },
+      { "name": "Venza", "vehicle_type": "suv" },
+      { "name": "Yaris", "vehicle_type": "hatchback" }
+    ]
+  },
+  {
+    "brand": "UAZ",
+    "is_premium": false,
+    "models": [
+      { "name": "Буханка", "vehicle_type": "van" },
+      { "name": "Патриот", "vehicle_type": "suv" },
+      { "name": "Патриот Коммерческий", "vehicle_type": "van" },
+      { "name": "Pickup", "vehicle_type": "pickup" },
+      { "name": "Профи", "vehicle_type": "van" },
+      { "name": "Хантер", "vehicle_type": "suv" }
+    ]
+  },
+  {
+    "brand": "Volkswagen",
+    "is_premium": false,
+    "models": [
+      { "name": "Amarok", "vehicle_type": "pickup" },
+      { "name": "Arteon", "vehicle_type": "sedan" },
+      { "name": "Atlas", "vehicle_type": "suv" },
+      { "name": "Golf", "vehicle_type": "hatchback" },
+      { "name": "ID.3", "vehicle_type": "hatchback" },
+      { "name": "ID.4", "vehicle_type": "suv" },
+      { "name": "ID.6", "vehicle_type": "suv" },
+      { "name": "Jetta", "vehicle_type": "sedan" },
+      { "name": "Passat", "vehicle_type": "sedan" },
+      { "name": "Polo", "vehicle_type": "sedan" },
+      { "name": "Sharan", "vehicle_type": "minivan" },
+      { "name": "T-Cross", "vehicle_type": "suv" },
+      { "name": "Taos", "vehicle_type": "suv" },
+      { "name": "Tiguan", "vehicle_type": "suv" },
+      { "name": "Touareg", "vehicle_type": "suv" },
+      { "name": "T-Roc", "vehicle_type": "suv" },
+      { "name": "Touran", "vehicle_type": "minivan" }
+    ]
+  },
+  {
+    "brand": "Volvo",
+    "is_premium": true,
+    "models": [
+      { "name": "C30", "vehicle_type": "hatchback" },
+      { "name": "S40", "vehicle_type": "sedan" },
+      { "name": "S60", "vehicle_type": "sedan" },
+      { "name": "S90", "vehicle_type": "sedan" },
+      { "name": "V40", "vehicle_type": "hatchback" },
+      { "name": "V60", "vehicle_type": "wagon" },
+      { "name": "V90", "vehicle_type": "wagon" },
+      { "name": "XC40", "vehicle_type": "suv" },
+      { "name": "XC60", "vehicle_type": "suv" },
+      { "name": "XC70", "vehicle_type": "suv" },
+      { "name": "XC90", "vehicle_type": "suv" }
+    ]
+  },
+  {
+    "brand": "Voyah",
+    "is_premium": false,
+    "models": [
+      { "name": "Chasing Light", "vehicle_type": "sedan" },
+      { "name": "Dream", "vehicle_type": "suv" },
+      { "name": "Free", "vehicle_type": "suv" },
+      { "name": "Passion", "vehicle_type": "suv" }
+    ]
+  },
+  {
+    "brand": "XPeng",
+    "is_premium": false,
+    "models": [
+      { "name": "G3", "vehicle_type": "suv" },
+      { "name": "G9", "vehicle_type": "suv" },
+      { "name": "P5", "vehicle_type": "sedan" },
+      { "name": "P7", "vehicle_type": "sedan" },
+      { "name": "P7i", "vehicle_type": "sedan" }
+    ]
+  },
+  {
+    "brand": "Zeekr",
+    "is_premium": true,
+    "models": [
+      { "name": "001", "vehicle_type": "hatchback" },
+      { "name": "009", "vehicle_type": "minivan" },
+      { "name": "X", "vehicle_type": "suv" },
+      { "name": "Zeekr 007", "vehicle_type": "sedan" }
+    ]
+  }
+]

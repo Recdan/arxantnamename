@@ -1,0 +1,332 @@
+openapi: 3.0.0
+info:
+  title: Payroll Service API
+  version: 1.0.0
+  description: Production-ready API для автоматического расчета зарплаты
+
+paths:
+  # ============================================
+  # Расчет зарплаты
+  # ============================================
+  
+  /api/payroll/calculate:
+    post:
+      summary: Рассчитать зарплату за период
+      description: |
+        Полностью автоматический расчет зарплаты на основе:
+        - Профиля оплаты сотрудника
+        - Закрытых заказ-нарядов
+        - Учета времени (Time Tracking)
+        - Данных склада (для расчета маржи запчастей)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - employeeId
+                - periodStart
+                - periodEnd
+              properties:
+                employeeId:
+                  type: integer
+                  description: ID сотрудника
+                periodStart:
+                  type: string
+                  format: date
+                  description: Начало периода (YYYY-MM-DD)
+                periodEnd:
+                  type: string
+                  format: date
+                  description: Конец периода (YYYY-MM-DD)
+      responses:
+        '200':
+          description: Расчет выполнен успешно
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    $ref: '#/components/schemas/PayrollCalculationResult'
+        '400':
+          description: Ошибка валидации
+        '404':
+          description: Профиль оплаты не найден
+        '500':
+          description: Внутренняя ошибка сервера
+
+  # ============================================
+  # История расчетов
+  # ============================================
+  
+  /api/payroll/history/{employeeId}:
+    get:
+      summary: История расчетов для сотрудника
+      parameters:
+        - name: employeeId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 10
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        '200':
+          description: История расчетов
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  logs:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                        periodStart:
+                          type: string
+                          format: date
+                        periodEnd:
+                          type: string
+                          format: date
+                        netSalary:
+                          type: number
+                        status:
+                          type: string
+                          enum: [calculated, approved, paid, rejected]
+                        calculatedAt:
+                          type: string
+                          format: date-time
+
+  # ============================================
+  # Управление профилями оплаты
+  # ============================================
+  
+  /api/employee/payment_profile/{employeeId}:
+    get:
+      summary: Получить профиль оплаты сотрудника
+      parameters:
+        - name: employeeId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Профиль оплаты
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmployeePaymentProfile'
+                
+    put:
+      summary: Обновить профиль оплаты сотрудника
+      parameters:
+        - name: employeeId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmployeePaymentProfileInput'
+      responses:
+        '200':
+          description: Профиль обновлен
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+
+  # ============================================
+  # Вычеты
+  # ============================================
+  
+  /api/payroll/deductions:
+    post:
+      summary: Добавить вычет (аванс, штраф)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - employeeId
+                - deductionType
+                - amount
+                - description
+                - date
+              properties:
+                employeeId:
+                  type: integer
+                deductionType:
+                  type: string
+                  enum: [advance, fine, tax, other]
+                amount:
+                  type: number
+                  minimum: 0
+                description:
+                  type: string
+                date:
+                  type: string
+                  format: date
+                periodStart:
+                  type: string
+                  format: date
+                periodEnd:
+                  type: string
+                  format: date
+      responses:
+        '201':
+          description: Вычет добавлен
+
+components:
+  schemas:
+    EmployeePaymentProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+        employeeId:
+          type: integer
+        baseSalary:
+          type: number
+          description: Фиксированный оклад
+        hourlyRate:
+          type: number
+          nullable: true
+          description: Ставка за час
+        commissionServicesPercent:
+          type: number
+          nullable: true
+          description: % от стоимости работ
+        commissionPartsProfitPercent:
+          type: number
+          nullable: true
+          description: % от маржи запчастей
+        ratePerStandardHour:
+          type: number
+          nullable: true
+          description: Оплата за нормо-час
+        kpiBonusRules:
+          type: object
+          description: Правила KPI (JSON)
+        defaultDeductions:
+          type: array
+          items:
+            type: object
+        isActive:
+          type: boolean
+        
+    EmployeePaymentProfileInput:
+      type: object
+      required:
+        - baseSalary
+      properties:
+        baseSalary:
+          type: number
+        hourlyRate:
+          type: number
+          nullable: true
+        commissionServicesPercent:
+          type: number
+          nullable: true
+        commissionPartsProfitPercent:
+          type: number
+          nullable: true
+        ratePerStandardHour:
+          type: number
+          nullable: true
+        kpiBonusRules:
+          type: object
+        defaultDeductions:
+          type: array
+          items:
+            type: object
+            
+    PayrollCalculationResult:
+      type: object
+      properties:
+        employeeId:
+          type: integer
+        employeeName:
+          type: string
+        periodStart:
+          type: string
+          format: date
+        periodEnd:
+          type: string
+          format: date
+        breakdown:
+          type: object
+          properties:
+            baseSalary:
+              type: object
+              properties:
+                amount:
+                  type: number
+            hourly:
+              type: object
+              properties:
+                actualHours:
+                  type: number
+                rate:
+                  type: number
+                earnings:
+                  type: number
+            servicesCommission:
+              type: object
+              properties:
+                workOrders:
+                  type: array
+                  items:
+                    type: object
+                totalServicesCost:
+                  type: number
+                commissionPercent:
+                  type: number
+                totalEarned:
+                  type: number
+            partsCommission:
+              type: object
+            standardHours:
+              type: object
+            deductions:
+              type: object
+        summary:
+          type: object
+          properties:
+            grossSalary:
+              type: number
+            deductionsTotal:
+              type: number
+            netSalary:
+              type: number
+            workOrdersCount:
+              type: integer
+            totalHoursWorked:
+              type: number
+

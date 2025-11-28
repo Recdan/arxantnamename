@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Диагностика белого экрана - CRM Автосервис</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        .content {
+            padding: 30px;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+            background: #f8f9fa;
+        }
+        .section h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        .status {
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-weight: 500;
+        }
+        .status.loading {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+        }
+        .status.success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        .status.error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        .status.warning {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+        }
+        button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        button.danger {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+        }
+        button.success {
+            background: linear-gradient(135deg, #00b894, #00cec9);
+        }
+        .log {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 15px;
+        }
+        .log-entry {
+            margin-bottom: 5px;
+            padding: 5px;
+            border-radius: 3px;
+        }
+        .log-entry.info { background: rgba(52, 152, 219, 0.2); }
+        .log-entry.success { background: rgba(39, 174, 96, 0.2); }
+        .log-entry.warning { background: rgba(241, 196, 15, 0.2); }
+        .log-entry.error { background: rgba(231, 76, 60, 0.2); }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .card {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .progress {
+            width: 100%;
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .metric:last-child { border-bottom: none; }
+        .metric-label { font-weight: 600; color: #2c3e50; }
+        .metric-value { font-weight: 700; color: #667eea; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔍 Диагностика белого экрана</h1>
+            <p>Комплексная проверка CRM системы автосервиса</p>
+        </div>
+        
+        <div class="content">
+            <div class="section">
+                <h2>📊 Общий статус системы</h2>
+                <div id="overall-status" class="status loading">
+                    🔄 Инициализация диагностики...
+                </div>
+                <div class="progress">
+                    <div id="overall-progress" class="progress-bar"></div>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>🌐 Подключение к серверу</h3>
+                    <div id="server-status" class="status loading">Проверка...</div>
+                    <button onclick="checkServer()">Проверить сервер</button>
+                </div>
+
+                <div class="card">
+                    <h3>🔑 Авторизация</h3>
+                    <div id="auth-status" class="status loading">Проверка...</div>
+                    <button onclick="checkAuth()">Проверить авторизацию</button>
+                </div>
+
+                <div class="card">
+                    <h3>💾 Локальное хранилище</h3>
+                    <div id="storage-status" class="status loading">Проверка...</div>
+                    <button onclick="checkLocalStorage()">Проверить localStorage</button>
+                </div>
+
+                <div class="card">
+                    <h3>📡 API Endpoints</h3>
+                    <div id="api-status" class="status loading">Проверка...</div>
+                    <button onclick="checkAPI()">Проверить API</button>
+                </div>
+
+                <div class="card">
+                    <h3>🔧 Компоненты React</h3>
+                    <div id="react-status" class="status loading">Проверка...</div>
+                    <button onclick="checkReactComponents()">Проверить компоненты</button>
+                </div>
+
+                <div class="card">
+                    <h3>⚡ Производительность</h3>
+                    <div id="performance-status" class="status loading">Проверка...</div>
+                    <button onclick="checkPerformance()">Проверить производительность</button>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🛠️ Системная информация</h2>
+                <div class="grid">
+                    <div class="card">
+                        <h4>Браузер</h4>
+                        <div class="metric">
+                            <span class="metric-label">User Agent:</span>
+                            <span class="metric-value" id="user-agent">-</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Viewport:</span>
+                            <span class="metric-value" id="viewport">-</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Cookies:</span>
+                            <span class="metric-value" id="cookies-enabled">-</span>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>Сеть</h4>
+                        <div class="metric">
+                            <span class="metric-label">Онлайн:</span>
+                            <span class="metric-value" id="online-status">-</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Connection:</span>
+                            <span class="metric-value" id="connection-type">-</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Effective Type:</span>
+                            <span class="metric-value" id="effective-type">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🚀 Действия восстановления</h2>
+                <button class="danger" onclick="clearAllData()">🗑️ Очистить все данные</button>
+                <button class="success" onclick="reloadPage()">🔄 Перезагрузить страницу</button>
+                <button onclick="window.open('/', '_blank')">🏠 Открыть главную</button>
+                <button onclick="window.open('/debug.html', '_blank')">🔧 Основная диагностика</button>
+                <button onclick="exportDiagnostics()">📋 Экспорт диагностики</button>
+            </div>
+
+            <div class="section">
+                <h2>📝 Журнал диагностики</h2>
+                <div id="diagnostic-log" class="log"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let diagnosticLog = [];
+        let checkProgress = 0;
+        const totalChecks = 6;
+
+        function log(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const entry = { timestamp, message, type };
+            diagnosticLog.push(entry);
+            
+            const logDiv = document.getElementById('diagnostic-log');
+            const logEntry = document.createElement('div');
+            logEntry.className = `log-entry ${type}`;
+            logEntry.textContent = `[${timestamp}] ${message}`;
+            logDiv.appendChild(logEntry);
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        function updateProgress() {
+            checkProgress++;
+            const percentage = (checkProgress / totalChecks) * 100;
+            document.getElementById('overall-progress').style.width = percentage + '%';
+            
+            if (checkProgress >= totalChecks) {
+                document.getElementById('overall-status').className = 'status success';
+                document.getElementById('overall-status').textContent = '✅ Диагностика завершена';
+            }
+        }
+
+        function updateStatus(elementId, status, message) {
+            const element = document.getElementById(elementId);
+            element.className = `status ${status}`;
+            element.textContent = message;
+        }
+
+        async function checkServer() {
+            log('Проверка подключения к серверу...', 'info');
+            updateStatus('server-status', 'loading', '🔄 Проверка сервера...');
+            
+            try {
+                const response = await fetch('/health', { 
+                    method: 'GET',
+                    timeout: 5000 
+                });
+                
+                if (response.ok) {
+                    updateStatus('server-status', 'success', '✅ Сервер доступен');
+                    log('Сервер отвечает корректно', 'success');
+                } else {
+                    updateStatus('server-status', 'error', `❌ Ошибка сервера: ${response.status}`);
+                    log(`Сервер вернул ошибку: ${response.status}`, 'error');
+                }
+            } catch (error) {
+                updateStatus('server-status', 'error', '❌ Сервер недоступен');
+                log(`Ошибка подключения к серверу: ${error.message}`, 'error');
+            }
+            
+            updateProgress();
+        }
+
+        async function checkAuth() {
+            log('Проверка авторизации...', 'info');
+            updateStatus('auth-status', 'loading', '🔄 Проверка авторизации...');
+            
+            const token = localStorage.getItem('authToken');
+            const currentUser = localStorage.getItem('currentUser');
+            const showCrm = localStorage.getItem('showCrm');
+            
+            if (!token) {
+                updateStatus('auth-status', 'warning', '⚠️ Токен авторизации отсутствует');
+                log('Токен авторизации не найден в localStorage', 'warning');
+            } else if (!currentUser) {
+                updateStatus('auth-status', 'warning', '⚠️ Данные пользователя отсутствуют');
+                log('Данные пользователя не найдены в localStorage', 'warning');
+            } else if (showCrm !== 'true') {
+                updateStatus('auth-status', 'warning', '⚠️ Режим CRM не активен');
+                log('Режим CRM не активирован', 'warning');
+            } else {
+                try {
+                    const user = JSON.parse(currentUser);
+                    updateStatus('auth-status', 'success', `✅ Авторизован: ${user.name || user.email}`);
+                    log(`Пользователь авторизован: ${user.name || user.email} (${user.role})`, 'success');
+                } catch (error) {
+                    updateStatus('auth-status', 'error', '❌ Поврежденные данные пользователя');
+                    log('Ошибка парсинга данных пользователя', 'error');
+                }
+            }
+            
+            updateProgress();
+        }
+
+        function checkLocalStorage() {
+            log('Проверка localStorage...', 'info');
+            updateStatus('storage-status', 'loading', '🔄 Проверка хранилища...');
+            
+            try {
+                const testKey = 'test_' + Date.now();
+                localStorage.setItem(testKey, 'test');
+                localStorage.removeItem(testKey);
+                
+                const keys = Object.keys(localStorage);
+                const importantKeys = ['authToken', 'currentUser', 'showCrm', 'workOrders', 'users'];
+                const foundKeys = importantKeys.filter(key => localStorage.getItem(key));
+                
+                if (foundKeys.length >= 3) {
+                    updateStatus('storage-status', 'success', `✅ localStorage работает (${foundKeys.length}/${importantKeys.length} ключей)`);
+                    log(`localStorage функционирует корректно. Найдено ключей: ${foundKeys.length}`, 'success');
+                } else {
+                    updateStatus('storage-status', 'warning', `⚠️ Мало данных (${foundKeys.length}/${importantKeys.length} ключей)`);
+                    log(`В localStorage недостаточно данных: ${foundKeys.join(', ')}`, 'warning');
+                }
+                
+                log(`Всего ключей в localStorage: ${keys.length}`, 'info');
+            } catch (error) {
+                updateStatus('storage-status', 'error', '❌ localStorage недоступен');
+                log(`Ошибка localStorage: ${error.message}`, 'error');
+            }
+            
+            updateProgress();
+        }
+
+        async function checkAPI() {
+            log('Проверка API endpoints...', 'info');
+            updateStatus('api-status', 'loading', '🔄 Проверка API...');
+            
+            const endpoints = [
+                '/api/users',
+                '/api/work-orders', 
+                '/api/vehicles',
+                '/api/inventory',
+                '/api/services'
+            ];
+            
+            let successCount = 0;
+            const token = localStorage.getItem('authToken');
+            
+            for (const endpoint of endpoints) {
+                try {
+                    const response = await fetch(endpoint, {
+                        headers: token ? { 'Authorization': `Bearer ${token}` } : {},
+                        timeout: 5000
+                    });
+                    
+                    if (response.ok) {
+                        successCount++;
+                        log(`✅ ${endpoint} - OK`, 'success');
+                    } else {
+                        log(`❌ ${endpoint} - ${response.status}`, 'error');
+                    }
+                } catch (error) {
+                    log(`❌ ${endpoint} - ${error.message}`, 'error');
+                }
+            }
+            
+            if (successCount === endpoints.length) {
+                updateStatus('api-status', 'success', '✅ Все API работают');
+            } else if (successCount > 0) {
+                updateStatus('api-status', 'warning', `⚠️ Работает ${successCount}/${endpoints.length} API`);
+            } else {
+                updateStatus('api-status', 'error', '❌ API недоступны');
+            }
+            
+            updateProgress();
+        }
+
+        function checkReactComponents() {
+            log('Проверка React компонентов...', 'info');
+            updateStatus('react-status', 'loading', '🔄 Проверка React...');
+            
+            try {
+                // Проверяем наличие React в глобальной области
+                if (typeof window.React !== 'undefined') {
+                    log('React найден в глобальной области', 'success');
+                } else {
+                    log('React не найден в глобальной области (это нормально для production)', 'info');
+                }
+                
+                // Проверяем наличие root элемента
+                const rootElement = document.getElementById('root');
+                if (rootElement) {
+                    log('Root элемент найден', 'success');
+                    
+                    if (rootElement.children.length > 0) {
+                        log(`Root элемент содержит ${rootElement.children.length} дочерних элементов`, 'success');
+                        updateStatus('react-status', 'success', '✅ React компоненты загружены');
+                    } else {
+                        log('Root элемент пуст - возможно белый экран!', 'error');
+                        updateStatus('react-status', 'error', '❌ Root элемент пуст');
+                    }
+                } else {
+                    log('Root элемент не найден!', 'error');
+                    updateStatus('react-status', 'error', '❌ Root элемент отсутствует');
+                }
+                
+                // Проверяем консоль на ошибки
+                const errors = window.console._errors || [];
+                if (errors.length > 0) {
+                    log(`Найдено ${errors.length} ошибок в консоли`, 'warning');
+                }
+                
+            } catch (error) {
+                updateStatus('react-status', 'error', '❌ Ошибка проверки React');
+                log(`Ошибка проверки React: ${error.message}`, 'error');
+            }
+            
+            updateProgress();
+        }
+
+        function checkPerformance() {
+            log('Проверка производительности...', 'info');
+            updateStatus('performance-status', 'loading', '🔄 Проверка производительности...');
+            
+            try {
+                const timing = performance.timing;
+                const loadTime = timing.loadEventEnd - timing.navigationStart;
+                const domReady = timing.domContentLoadedEventEnd - timing.navigationStart;
+                
+                log(`Время загрузки страницы: ${loadTime}ms`, 'info');
+                log(`DOM готов за: ${domReady}ms`, 'info');
+                
+                // Проверяем память
+                if (performance.memory) {
+                    const memory = performance.memory;
+                    log(`Использование памяти: ${(memory.usedJSHeapSize / 1024 / 1024).toFixed(2)}MB`, 'info');
+                }
+                
+                if (loadTime < 3000) {
+                    updateStatus('performance-status', 'success', '✅ Производительность хорошая');
+                } else if (loadTime < 5000) {
+                    updateStatus('performance-status', 'warning', '⚠️ Производительность средняя');
+                } else {
+                    updateStatus('performance-status', 'error', '❌ Медленная загрузка');
+                }
+                
+            } catch (error) {
+                updateStatus('performance-status', 'error', '❌ Ошибка проверки производительности');
+                log(`Ошибка проверки производительности: ${error.message}`, 'error');
+            }
+            
+            updateProgress();
+        }
+
+        function clearAllData() {
+            if (confirm('Вы уверены, что хотите очистить все данные? Это приведет к выходу из системы.')) {
+                localStorage.clear();
+                sessionStorage.clear();
+                log('Все данные очищены', 'warning');
+                alert('Данные очищены. Страница будет перезагружена.');
+                window.location.reload();
+            }
+        }
+
+        function reloadPage() {
+            log('Перезагрузка страницы...', 'info');
+            window.location.reload();
+        }
+
+        function exportDiagnostics() {
+            const report = {
+                timestamp: new Date().toISOString(),
+                userAgent: navigator.userAgent,
+                url: window.location.href,
+                localStorage: Object.keys(localStorage).reduce((acc, key) => {
+                    acc[key] = localStorage.getItem(key)?.substring(0, 100) + '...';
+                    return acc;
+                }, {}),
+                diagnosticLog: diagnosticLog
+            };
+            
+            const blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `crm-diagnostics-${Date.now()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            
+            log('Отчет диагностики экспортирован', 'success');
+        }
+
+        // Инициализация
+        window.onload = function() {
+            log('Диагностика белого экрана запущена', 'info');
+            
+            // Заполняем системную информацию
+            document.getElementById('user-agent').textContent = navigator.userAgent.substring(0, 50) + '...';
+            document.getElementById('viewport').textContent = `${window.innerWidth}x${window.innerHeight}`;
+            document.getElementById('cookies-enabled').textContent = navigator.cookieEnabled ? 'Включены' : 'Отключены';
+            document.getElementById('online-status').textContent = navigator.onLine ? 'Онлайн' : 'Офлайн';
+            
+            if (navigator.connection) {
+                document.getElementById('connection-type').textContent = navigator.connection.type || 'Неизвестно';
+                document.getElementById('effective-type').textContent = navigator.connection.effectiveType || 'Неизвестно';
+            } else {
+                document.getElementById('connection-type').textContent = 'Недоступно';
+                document.getElementById('effective-type').textContent = 'Недоступно';
+            }
+            
+            // Автоматически запускаем все проверки
+            setTimeout(() => {
+                checkServer();
+                setTimeout(() => checkAuth(), 500);
+                setTimeout(() => checkLocalStorage(), 1000);
+                setTimeout(() => checkAPI(), 1500);
+                setTimeout(() => checkReactComponents(), 2000);
+                setTimeout(() => checkPerformance(), 2500);
+            }, 1000);
+        };
+
+        // Перехватываем ошибки
+        window.addEventListener('error', function(e) {
+            log(`JavaScript ошибка: ${e.message} в ${e.filename}:${e.lineno}`, 'error');
+        });
+
+        window.addEventListener('unhandledrejection', function(e) {
+            log(`Необработанное Promise отклонение: ${e.reason}`, 'error');
+        });
+    </script>
+</body>
+</html>

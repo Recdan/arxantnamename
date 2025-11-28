@@ -1,0 +1,428 @@
+openapi: 3.0.0
+info:
+  title: CRM Auto Service API
+  version: 1.0.0
+  description: |
+    Production-ready API для современного автосервиса.
+    Все модули общаются через этот API.
+
+servers:
+  - url: http://localhost:3001/api/v1
+    description: Core Service
+  - url: http://localhost:3002/api/v1
+    description: Appointment Service
+  - url: http://localhost:3003/api/v1
+    description: Inventory Service
+
+paths:
+  # ============================================
+  # CORE SERVICE
+  # ============================================
+  
+  /vehicles:
+    post:
+      summary: Создать транспортное средство
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ownerId:
+                  type: integer
+                brand:
+                  type: string
+                model:
+                  type: string
+                year:
+                  type: integer
+                vin:
+                  type: string
+                plate:
+                  type: string
+                mileage:
+                  type: integer
+      responses:
+        '201':
+          description: ТС создано
+          
+  /vehicles/{id}:
+    get:
+      summary: Получить ТС
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Данные ТС
+          
+  /work-orders:
+    post:
+      summary: Создать заказ-наряд
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                clientId:
+                  type: integer
+                vehicleId:
+                  type: integer
+                employeeId:
+                  type: integer
+                description:
+                  type: string
+                serviceIds:
+                  type: array
+                  items:
+                    type: integer
+      responses:
+        '201':
+          description: Заказ-наряд создан
+          
+  /work-orders/{id}/status:
+    put:
+      summary: Изменить статус заказ-наряда
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [Новая, В работе, Ожидает запчастей, Готов к выдаче, Завершено]
+      responses:
+        '200':
+          description: Статус обновлен
+
+  # ============================================
+  # APPOINTMENT SERVICE (Умная запись)
+  # ============================================
+  
+  /appointments/available-slots:
+    post:
+      summary: Получить доступные слоты (с проверкой загрузки и запчастей)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                serviceIds:
+                  type: array
+                  items:
+                    type: integer
+                clientId:
+                  type: integer
+                vehicleId:
+                  type: integer
+                dateFrom:
+                  type: string
+                  format: date
+                dateTo:
+                  type: string
+                  format: date
+      responses:
+        '200':
+          description: Список доступных слотов
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  slots:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        date:
+                          type: string
+                        time:
+                          type: string
+                        resourceId:
+                          type: integer
+                        resourceName:
+                          type: string
+                        employeeId:
+                          type: integer
+                        employeeName:
+                          type: string
+                        canProceed:
+                          type: boolean
+                        missingParts:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              name:
+                                type: string
+                              required:
+                                type: integer
+                              available:
+                                type: integer
+                                
+  /appointments:
+    post:
+      summary: Создать запись с автоматическим резервированием
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                clientId:
+                  type: integer
+                vehicleId:
+                  type: integer
+                serviceIds:
+                  type: array
+                  items:
+                    type: integer
+                date:
+                  type: string
+                  format: date
+                time:
+                  type: string
+                resourceId:
+                  type: integer
+                employeeId:
+                  type: integer
+      responses:
+        '201':
+          description: Запись создана, запчасти зарезервированы
+
+  # ============================================
+  # INVENTORY SERVICE
+  # ============================================
+  
+  /inventory/reserve:
+    post:
+      summary: Резервирование запчастей
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                appointmentId:
+                  type: integer
+                items:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      inventoryItemId:
+                        type: integer
+                      quantity:
+                        type: integer
+      responses:
+        '200':
+          description: Запчасти зарезервированы
+          
+  /inventory/consume:
+    post:
+      summary: Списание запчастей (автоматическое при завершении работы)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                workOrderId:
+                  type: integer
+      responses:
+        '200':
+          description: Запчасти списаны
+          
+  /inventory/low-stock:
+    get:
+      summary: Товары с низким остатком
+      responses:
+        '200':
+          description: Список товаров
+
+  # ============================================
+  # WORKSHOP SERVICE (Цифровой цех)
+  # ============================================
+  
+  /workshop/queue/{mechanicId}:
+    get:
+      summary: Очередь заказ-нарядов для механика
+      parameters:
+        - name: mechanicId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Список заказ-нарядов
+        
+  /workshop/time-tracking/start:
+    post:
+      summary: Начать работу над задачей
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                workOrderId:
+                  type: integer
+                workOrderServiceId:
+                  type: integer
+                mechanicId:
+                  type: integer
+                taskName:
+                  type: string
+      responses:
+        '201':
+          description: Учет времени начат
+          
+  /workshop/time-tracking/stop:
+    post:
+      summary: Завершить работу над задачей
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                trackingId:
+                  type: integer
+      responses:
+        '200':
+          description: Учет времени завершен
+
+  # ============================================
+  # VIN DECODER SERVICE
+  # ============================================
+  
+  /vin/decode:
+    post:
+      summary: Декодировать VIN номер
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                vin:
+                  type: string
+                  pattern: '^[A-HJ-NPR-Z0-9]{17}$'
+      responses:
+        '200':
+          description: Декодированные данные
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  make:
+                    type: string
+                  model:
+                    type: string
+                  year:
+                    type: integer
+                  engineType:
+                    type: string
+                  transmissionType:
+                    type: string
+
+  # ============================================
+  # CLIENT PORTAL SERVICE
+  # ============================================
+  
+  /portal/vehicle/{id}/recommendations:
+    get:
+      summary: Рекомендации по ТО (предиктивная аналитика)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Список рекомендаций
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  recommendations:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        serviceName:
+                          type: string
+                        recommendedMileage:
+                          type: integer
+                        recommendedDate:
+                          type: string
+                          format: date
+                        daysUntil:
+                          type: integer
+                        priority:
+                          type: string
+                          enum: [low, medium, high, critical]
+                        reason:
+                          type: string
+
+  # ============================================
+  # ANALYTICS SERVICE
+  # ============================================
+  
+  /analytics/revenue:
+    get:
+      summary: Выручка (финансовый дашборд)
+      parameters:
+        - name: dateFrom
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: dateTo
+          in: query
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: Метрики выручки
+          
+  /analytics/lost-customers:
+    get:
+      summary: Потерянные клиенты
+      parameters:
+        - name: months
+          in: query
+          schema:
+            type: integer
+            default: 6
+      responses:
+        '200':
+          description: Список потерянных клиентов
+
